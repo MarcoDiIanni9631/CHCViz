@@ -1,0 +1,34 @@
+# Builds the CHCViz Docker image and publishes it on the GitHub
+# Container Registry (ghcr.io), free for public repositories.
+name: docker
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ghcr.io/marcodiianni9631/chcviz:latest
+      # quick check: one contract from contracts/, the SVG must be there
+      - name: smoke test
+        run: |
+          mkdir -p /tmp/t && cp contracts/Bank/Bank_withdraw-revert_v2.sol /tmp/t/
+          docker run --rm -v /tmp/t:/work ghcr.io/marcodiianni9631/chcviz:latest Bank_withdraw-revert_v2.sol
+          ls /tmp/t/Bank_withdraw-revert_v2_files/Bank_withdraw-revert_v2.svg

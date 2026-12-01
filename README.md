@@ -2,6 +2,27 @@
 
 This repository contains the code to transform a Smart Contract (or a CHC Prolog file) into a Predicate dependency graph.
 
+## Quick start with Docker (easiest)
+
+The Docker image has everything already installed (solc 0.8.26, Eldarica 2.1,
+SWI-Prolog, Logtalk 3.77, Graphviz).
+
+```bash
+docker pull ghcr.io/marcodiianni9631/chcviz:latest
+docker tag ghcr.io/marcodiianni9631/chcviz:latest chcviz
+```
+
+From the folder that contains your file:
+
+```bash
+docker run --rm --user $(id -u):$(id -g) -v "$PWD":/work chcviz MyContract.sol
+docker run --rm --user $(id -u):$(id -g) -v "$PWD":/work chcviz MyContract.t.pl
+docker run --rm --user $(id -u):$(id -g) -v "$PWD":/work chcviz -r .
+```
+
+The results are written next to the input file, as described below.
+To build the image yourself: `docker build -t chcviz .`
+
 ## Features
 
 The toolchain supports two modes:

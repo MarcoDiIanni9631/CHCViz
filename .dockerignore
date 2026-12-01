@@ -1,0 +1,14 @@
+.git
+eld
+myenv/bin
+myenv/lib
+myenv/lib64
+myenv/pyvenv.cfg
+contracts
+executed_contracts
+compiled_svg
+dot_dias
+.lgt_tmp
+conversion_times.csv
+.~lock*
+**/__pycache__
